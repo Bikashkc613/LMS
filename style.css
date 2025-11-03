@@ -1,0 +1,21 @@
+body{margin:0;font-family:'Roboto',sans-serif;display:flex;height:100vh}
+.sidebar{width:220px;background:#2c3e50;color:#fff;flex-shrink:0}
+.sidebar .logo{padding:20px;font-size:1.3em;text-align:center;background:#1a252f}
+.sidebar ul{list-style:none;padding:0;margin:0}
+.sidebar ul li{padding:15px 20px;cursor:pointer;transition:0.2s}
+.sidebar ul li:hover{background:#34495e}
+.main{flex:1;overflow:auto;padding:20px;background:#ecf0f1}
+header{margin-bottom:20px}
+.section{display:none}
+.section.active{display:block}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+.section-header input{padding:5px 10px;width:200px}
+.btn{padding:8px 12px;background:#3498db;color:#fff;border:none;cursor:pointer;margin-left:5px}
+.btn:hover{background:#2980b9}
+.form-container{background:#fff;padding:15px;margin-bottom:20px;box-shadow:0 0 5px rgba(0,0,0,0.2)}
+input[type=text],input[type=number]{padding:5px;margin:5px 0;width:100%}
+.table-container table{width:100%;border-collapse:collapse}
+.table-container th,.table-container td{padding:8px;border:1px solid #bdc3c7;text-align:center}
+.cards{display:flex;gap:15px}
+.card{flex:1;padding:15px;background:#fff;box-shadow:0 0 5px rgba(0,0,0,0.2);text-align:center}
+.card i{font-size:2em;margin-bottom:5px;display:block}

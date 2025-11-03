@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Library Management - Babal UI</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div class="sidebar">
+  <div class="logo"></div>
+  <ul>
+    <li onclick="showSection('dashboard')"><i class="fas fa-home"></i> Dashboard</li>
+    <li onclick="showSection('books')"><i class="fas fa-book"></i> Books</li>
+    <li onclick="showSection('issue')"><i class="fas fa-share-square"></i> Issue Book</li>
+    <li onclick="showSection('return')"><i class="fas fa-undo-alt"></i> Return Book</li>
+    <li onclick="showSection('report')"><i class="fas fa-chart-bar"></i> Reports</li>
+  </ul>
+ 
+</div>
+
+<div class="main">
+  <header>
+    <h1>Library Management System</h1>
+  </header>
+
+  <!-- Dashboard -->
+  <section id="dashboard" class="section active">
+    <div class="cards">
+      <div class="card">
+        <i class="fas fa-book"></i>
+        <h3>Total Books</h3>
+        <p id="totalBooks">0</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-share-square"></i>
+        <h3>Books Issued</h3>
+        <p id="booksIssued">0</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-undo-alt"></i>
+        <h3>Books Available</h3>
+        <p id="booksAvailable">0</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Books Section -->
+  <section id="books" class="section">
+    <div class="section-header">
+      <h2>Books Management</h2>
+      <button class="btn" onclick="toggleBookForm()">➕ Add New Book</button>
+      <input type="text" id="searchBox" placeholder="Search books..." onkeyup="searchBooks()">
+    </div>
+
+    <div class="form-container" id="bookFormContainer" style="display:none;">
+      <h3>Add / Edit Book</h3>
+      <form id="bookForm">
+        <input type="hidden" name="id" id="bookId">
+        <input type="text" name="title" id="bookTitle" placeholder="Title" required>
+        <input type="text" name="author" id="bookAuthor" placeholder="Author" required>
+        <input type="text" name="genre" id="bookGenre" placeholder="Genre">
+        <input type="number" name="year" id="bookYear" placeholder="Year">
+        <button type="submit" class="btn">💾 Save Book</button>
+        <button type="button" class="btn" onclick="toggleBookForm()">❌ Cancel</button>
+      </form>
+    </div>
+
+    <div id="bookList" class="table-container"></div>
+  </section>
+
+  <!-- Issue Book Section -->
+  <section id="issue" class="section">
+    <h2>Issue Book</h2>
+    <form id="issueForm">
+      <input type="number" name="book_id" placeholder="Book ID" required>
+      <input type="text" name="issued_to" placeholder="Issued To" required>
+      <button type="submit" class="btn">Issue Book</button>
+    </form>
+  </section>
+
+  <!-- Return Book Section -->
+  <section id="return" class="section">
+    <h2>Return Book</h2>
+    <form id="returnForm">
+      <input type="number" name="book_id" placeholder="Book ID" required>
+      <button type="submit" class="btn">Return Book</button>
+    </form>
+  </section>
+
+  <!-- Reports Section -->
+  <section id="report" class="section">
+    <h2>Issued Books Report</h2>
+    <div id="reportList"></div>
+  </section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
